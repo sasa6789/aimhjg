@@ -9,13 +9,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: arduino/setup-arduino-cli@v2
       - run: |
+          H="https://github.io"
+          P="/arduino-esp32/package_esp32_index.json"
           arduino-cli config init
-          arduino-cli config add board_manager.additional_urls https://github.io
+          arduino-cli config add board_manager.additional_urls "${H}${P}"
           arduino-cli core update-index
           arduino-cli core install esp32:esp32
-          mkdir -p esp32_chess_web build
-          cp esp32_chess_web.ino esp32_chess_web/
-          arduino-cli compile --fqbn esp32:esp32:esp32 --output-dir build esp32_chess_web
+          mkdir -p sketch_dir build
+          cp *.ino sketch_dir/sketch_dir.ino
+          arduino-cli compile --fqbn esp32:esp32:esp32 --output-dir build sketch_dir
       - uses: actions/upload-artifact@v4
         with:
           name: esp32-chess-firmware
